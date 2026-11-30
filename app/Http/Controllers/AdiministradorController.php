@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Emprestimo;
 
+
 class AdiministradorController extends Controller
 {
     public function adimin(Request $request)
@@ -23,4 +24,6 @@ class AdiministradorController extends Controller
             'dados' => $dados,
         ]);
     }
+
+
 }

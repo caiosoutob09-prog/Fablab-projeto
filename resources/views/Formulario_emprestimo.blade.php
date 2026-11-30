@@ -54,6 +54,7 @@
                             <option value="3A">
                             <option value="3B">
                         </datalist>
+                        
                     </div>
                     <div class="col-lg-4 col-md-3 col-sm-12 mt-3">
                         <label for="data" class="form-label">Data de emprestimo</label>

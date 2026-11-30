@@ -26,11 +26,17 @@ class UsuarioController extends Controller
             'senha' => 'required|string',
             'turma' => 'nullable|string|max:255',
             'nivel' => 'required|string|max:1',
+            'imagem' => 'nullable|image|max:1000000000',
         ]);
 
         try {
 
             $usuario = new Usuario;
+            if ($request->hasFile('imagem')) {
+                $imagem = $request->file('imagem');
+                $caminho = $imagem->store('imagens', 'public');
+                $usuario->imagem = $caminho;
+            }
             $usuario->nome = $request->input('nome');
             $usuario->email = $request->input('email');
             $usuario->senha = Hash::make($request->input('senha'));
@@ -221,4 +227,6 @@ class UsuarioController extends Controller
             return response()->json(['message' => 'Erro ao deslogar administrador', 'error' => 's', 'msg_error' => $th->getMessage()], 500);
         }
     }
+
+    
 }    

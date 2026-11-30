@@ -13,7 +13,8 @@ class usuario extends Model
         'email',
         'senha',
         'turma',
-        'nivel'
+        'nivel',
+        'imagem'
     ];
 
     public function emprestimos()

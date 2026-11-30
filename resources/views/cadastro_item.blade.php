@@ -118,8 +118,8 @@
                                 <label for="tipo_usuario" class="form-label">Tipo do usuário</label>
                                 <select class="form-select" id="tipo_usuario" name="tipo_usuario">
                                     <option selected>Selecione o tipo do usuário</option>
-                                    <option value="admin">Administrador</option>
-                                    <option value="user">Usuário</option>
+                                    <option value="2">Administrador</option>
+                                    <option value="1">Usuário</option>
                                 </select>
                             </div>
                             <div class="col-lg-6 col-md-6 col-sm-12 mt-3">
@@ -142,6 +142,10 @@
                                     <option value="3A">
                                     <option value="3B">
                                 </datalist>
+                            </div>
+                            <div class="mb-3">
+                                <label for="formFile" class="form-label">Foto de perfil</label>
+                                <input class="form-control" type="file" id="formFile">
                             </div>
                             <div class="col-lg-12 col-md-12 col-sm-12 mt-3">
                                 <a href="#" class="btn btn-dark w-100" id="btncad_usuario">Cadastrar usuário
@@ -183,13 +187,13 @@
                 <div class="input-group mb-3 rounded">
                     <input type="text" class="form-control " placeholder="Pesquisar item" id="pesquisar_item"
                         name="pesquisar" aria-label="pesquisar" list="procuraritensadm" aria-describedby="button-addon2" ">
-                                    <datalist id=" procuraritensadm">
+                                                <datalist id=" procuraritensadm">
 
                     </datalist>
                     <button class="btn btn-primary" type="button" id="button-addon2"><i class="bi bi-filter" "></i></button>
 
-                            </div>
-                            <div class=" table-responsive">
+                                        </div>
+                                        <div class=" table-responsive">
                             <table class="table table-dark text-light table-striped table-hover">
                                 <thead>
                                     <tr class="text-center">
@@ -220,13 +224,13 @@
                 <div class="input-group mb-3">
                     <input type="text" class="form-control" placeholder="Pesquisar item" id="pesquisar_item"
                         name="pesquisar" aria-label="pesquisar" list="procuraremprestimos" aria-describedby="button-addon2" ">
-                                    <datalist id=" procuraremprestimos">
+                                                <datalist id=" procuraremprestimos">
 
                     </datalist>
                     <button class="btn btn-primary" type="button" id="button-addon2"><i class="bi bi-filter" "></i></button>
 
-                            </div>
-                            <div class=" table-responsive">
+                                        </div>
+                                        <div class=" table-responsive">
                             <table class="table table-dark text-light table-striped table-hover">
                                 <thead>
                                     <tr class="text-center">
@@ -239,6 +243,7 @@
                                         <th scope="col">Prazo</th>
                                         <th scope="col">Data de devolução</th>
                                         <th scope="col">Status</th>
+                                        <th scope="col">Ações</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -259,6 +264,14 @@
                                             @else
                                                 <span class="badge bg-success">Devolvido</span>
                                             @endif
+                                        </td>
+                                        <td class="text-center">
+                                            <div class="btn-group btn-group-divider" role="group" aria-label="Subtle example">
+                                                <a onclick="atualizar_emprestimo({{ $d->id }})"
+                                                    class="btn btn-primary theme-primary"><i class="bi bi-pencil"></i></a>
+                                                <a onclick="atualizar_emprestimo({{ $d->id }})"
+                                                    class="btn btn-danger theme-danger"><i class="bi bi-trash"></i></a>
+                                            </div>
                                         </td>
                                     @endforeach
                                 </tbody>
