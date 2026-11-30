@@ -1,4 +1,4 @@
-# 📱 Aplicativo Mobile
+# 📱 Projeto Fablab
 
 ## 📌 Sobre o projeto
 
