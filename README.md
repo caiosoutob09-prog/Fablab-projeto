@@ -1,58 +1,100 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# 📱 Aplicativo Mobile
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 📌 Sobre o projeto
 
-## About Laravel
+Sistema web desenvolvido para auxiliar no gerenciamento dos materiais do FabLab do SENAI. A aplicação permite organizar itens, categorias e locais, além de registrar e acompanhar empréstimos e devoluções de materiais.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🎯 Objetivo (MVP)
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+* Organizar os materiais disponíveis no FabLab.
+* Cadastrar e consultar itens, categorias e locais.
+* Gerenciar usuários e administradores.
+* Registrar empréstimos de materiais.
+* Acompanhar prazos e devoluções.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## 🚀 Tecnologias utilizadas
 
-## Learning Laravel
+* PHP 8.3 ou superior
+* Laravel 13
+* SQLite 
+* Jquery (javascript)
+* Vite
+* CSS
+* Git e GitHub
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 📲 Funcionalidades
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+* Cadastro, listagem, atualização e exclusão de itens.
+* Organização dos itens por categorias e locais.
+* Cadastro e gerenciamento de usuários.
+* Login e logout de usuários e administradores.
+* Registro e consulta de empréstimos.
+* Atualização e exclusão de registros de empréstimos.
+* Controle de acesso a operações administrativas por middleware.
+* API REST para gerenciamento dos dados.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## ⚙️ Como executar o projeto
 
 ```bash
-composer require laravel/boost --dev
+# Clonar repositório
+git clone https://github.com/caiosoutob09-prog/Fablab-projeto
+# Acessar pasta
+cd fablab-projeto
 
-php artisan boost:install
+# Instalar dependências
+npm install
+
+# Instalar as dependências do PHP
+composer install
+
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+## 🔌 Integração com API
 
-## Contributing
+A aplicação consome uma API REST desenvolvida em Laravel.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+👉 Endpoints utilizados:
 
-## Code of Conduct
+*Usuários: POST /api/cadastrar_usuario, GET /api/listar_usuario, PUT /api/atualizar_usuario, DELETE /api/deletar_usuario
+*Autenticação: POST /api/login, DELETE /api/logout, GET /api/user
+*Administrador: POST /api/loginadm, DELETE /api/logoutadm
+*Itens: POST /api/cadastrar_item, GET /api/listar_items, PUT /api/atualizar_item, DELETE /api/deletar_item
+*Categorias: POST /api/cadastrar_categoria, GET /api/listar_categorias, PUT /api/atualizar_categoria, DELETE /api/deletar_categoria
+*Locais: POST /api/cadastrar_local, GET /api/listar_locais, PUT /api/atualizar_local, DELETE /api/deletar_local
+*Empréstimos: POST /api/emprestar, GET /api/listar_emprestimos, PUT /api/atualizar_emprestimo, DELETE /api/deletar_emprestimo
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+📬 Documentação completa da API:
+👉 https://documenter.getpostman.com/view/58957237/2sBYHUReSb
 
-## Security Vulnerabilities
+## 📂 Estrutura do projeto
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```
+app/
+ ├── Http/
+ │   ├── Controllers/   # Regras e operações do sistema
+ │   └── Middleware/    # Controle de autenticação e permissões
+ └── Models/            # Modelos de dados
 
-## License
+database/
+ └── migrations/        # Estrutura do banco de dados
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+resources/
+ └── views/             # Telas da aplicação
+
+routes/
+ ├── api.php            # Rotas da API REST
+ └── web.php            # Rotas das páginas web
+
+public/                 # Arquivos públicos
+```
+
+## 📄 Documentação completa
+
+* 📘 Documentação: https://sesisenaispedu-my.sharepoint.com/:w:/r/personal/caio_barbosa21_senaisp_edu_br/_layouts/15/doc2.aspx?sourcedoc=%7BC5F28C5D-B77C-47AA-AA05-CE6CF08CDF85%7D&file=Documentacao_do_Projeto_FabLab_Caio.docx&action=default&mobileredirect=true&DefaultItemOpen=1&wdPreviousSession=52f0063d-ff58-49c9-bbda-1d6cee682073&wdPreviousSessionSrc=AppHomeWeb&usid=46cb3b23-5962-4c58-8224-7e9f767217da
+* 📬 API (Postman): https://documenter.getpostman.com/view/58957237/2sBYHUReSb
+* 🎨 Protótipo (Figma): https://www.figma.com/proto/yxedG8UpSLV4zvr8JGdqAT/Sem-t%C3%ADtulo?node-id=0-1&t=pdRwFcUFCZ5HPDPZ-1
+* 📊 Trello: https://trello.com/invite/b/6ab10ede1b16016f5c396122/ATTI44ee94a8f3b5c94b6afe1f1eb83f9d26DA965CA7/caiotrello
+
+## 👨‍💻 Autor
+
+Caio Souto Barbosa
